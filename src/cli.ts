@@ -50,7 +50,7 @@ async function main(argv: string[]): Promise<number> {
         return 0;
       }
       for (const w of warnings) log(formatWarning(w));
-      const out: string[] = [`${l.sidecar.source.file}: ${sec(plan.durationMs)} -> ${sec(plan.outputMs)}, ${plan.cuts.length} cuts`];
+      const out: string[] = [`${l.sidecar.source.file}: ${sec(plan.durationMs)} -> ${sec(plan.outputMs)}, ${plan.cuts.length} cut${plan.cuts.length === 1 ? '' : 's'}`];
       for (const cut of plan.cuts) out.push(`  cut ${sec(cut.start).padStart(9)} - ${sec(cut.end).padStart(9)}  ${cut.reason.padEnd(7)} ${cut.text}`);
       out.push(`words: ${stats.words} total, ${stats.deleted} deleted, ${stats.fillers} fillers, ${stats.kept} kept`);
       process.stdout.write(out.join('\n') + '\n');
@@ -69,7 +69,7 @@ async function main(argv: string[]): Promise<number> {
         },
         log,
       );
-      log(`${sec(r.sourceMs)} -> ${sec(r.outputMs)}, ${r.cuts} cuts${r.measured ? `, loudness before normalization ${r.measured.input_i} LUFS` : ''}`);
+      log(`${sec(r.sourceMs)} -> ${sec(r.outputMs)}, ${r.cuts} cut${r.cuts === 1 ? '' : 's'}${r.measured ? `, loudness before normalization ${r.measured.input_i} LUFS` : ''}`);
       process.stdout.write(`${rel(r.output)}\n${r.captions ? rel(r.captions) + '\n' : ''}`);
       return 0;
     }
