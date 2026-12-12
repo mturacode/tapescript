@@ -26,12 +26,13 @@ mkdir -p ~/.cache/tapescript/models
 curl -L -o ~/.cache/tapescript/models/ggml-base.en.bin \
   https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
 
-git clone https://github.com/mturacode/tapescript && cd tapescript
-pnpm install && pnpm build
-node dist/cli.js doctor
+npm install -g @mturac/tapescript   # installs the `tapescript` command
+tapescript doctor
 ```
 
-`tapescript doctor` lists what it found and how to install what is missing. It never downloads anything. Binaries are taken from `PATH` unless `TAPESCRIPT_FFMPEG`, `TAPESCRIPT_FFPROBE` or `TAPESCRIPT_WHISPER` point elsewhere. The model comes from `--model`, then `TAPESCRIPT_WHISPER_MODEL`, then the first `ggml-*.bin` in `~/.cache/tapescript/models` (preferring `ggml-base.en.bin`). The package is not on npm yet.
+From source: `git clone https://github.com/mturacode/tapescript && cd tapescript && pnpm install && pnpm build && node dist/cli.js doctor`.
+
+`tapescript doctor` lists what it found and how to install what is missing. It never downloads anything. Binaries are taken from `PATH` unless `TAPESCRIPT_FFMPEG`, `TAPESCRIPT_FFPROBE` or `TAPESCRIPT_WHISPER` point elsewhere. The model comes from `--model`, then `TAPESCRIPT_WHISPER_MODEL`, then the first `ggml-*.bin` in `~/.cache/tapescript/models` (preferring `ggml-base.en.bin`). The npm package is scoped (`@mturac/tapescript`) because npm refuses the bare name `tapescript` as too similar to `typescript`.
 
 ## Commands
 

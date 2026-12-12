@@ -1,5 +1,5 @@
 {
-  "name": "tapescript",
+  "name": "@mturac/tapescript",
   "version": "0.1.0",
   "description": "Edit spoken video and podcasts by editing a plain text transcript. Local whisper.cpp + ffmpeg, no network.",
   "keywords": [
