@@ -1,0 +1,48 @@
+{
+  "name": "tapescript",
+  "version": "0.1.0",
+  "description": "Edit spoken video and podcasts by editing a plain text transcript. Local whisper.cpp + ffmpeg, no network.",
+  "keywords": [
+    "transcript",
+    "video-editing",
+    "podcast",
+    "whisper",
+    "ffmpeg",
+    "cli",
+    "captions",
+    "filler-words",
+    "loudness"
+  ],
+  "homepage": "https://github.com/mturacode/tapescript#readme",
+  "bugs": {
+    "url": "https://github.com/mturacode/tapescript/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mturacode/tapescript.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "tapescript": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "e2e": "bash e2e/real.sh",
+    "prepublishOnly": "pnpm typecheck && pnpm build && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+# generated media never belongs in the repo
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.aiff
+*.srt
+*.vtt
+*.tape
+*.tape.json
+!test/fixtures/*.json
